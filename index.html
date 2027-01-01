@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>입속 거울 (시험판)</title>
+<meta name="robots" content="noindex">
+<!-- 카메라와 마이크가 밖으로 나갈 길을 막는다: 얼굴 찾는 도구를 받아 오는 두 곳 말고는 어디에도 연결할 수 없다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/ https://storage.googleapis.com/mediapipe-models/ blob: data:; worker-src blob:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self' blob:; form-action 'none'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face { font-family: Paperlogy; src: url(media/Paperlogy-8ExtraBold.ttf); font-weight: 800; }
+@font-face { font-family: "Fira Sans Condensed"; src: url(https://cdn.jsdelivr.net/npm/@fontsource/fira-sans-condensed@5.2.5/files/fira-sans-condensed-cyrillic-600-normal.woff2); font-weight: 600; unicode-range: U+0400-045F, U+0490-0491; }
+@font-face { font-family: "Fira Sans Condensed"; src: url(https://cdn.jsdelivr.net/npm/@fontsource/fira-sans-condensed@5.2.5/files/fira-sans-condensed-cyrillic-ext-600-normal.woff2); font-weight: 600; unicode-range: U+0460-048F, U+0492-052F; }
+/* 흐린 청자색 한 계열. 따뜻한 색은 혀와 입술(몸)과 몽골어 소리에만 쓴다 */
+:root { --air: #dfe6e0; --bone: #f3f6f2; --glaze: #8fa79b; --deep: #2c4239; --soft: #50675c; --flesh: #c39a91; --clay: #8d574b; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--air); color: var(--deep); font: 500 16px/1.5 "Pretendard Variable", Pretendard, system-ui, sans-serif; text-align: center; word-break: keep-all; -webkit-tap-highlight-color: transparent; }
+main { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; } [hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } button:focus-visible, a:focus-visible { outline: 3px solid var(--deep); outline-offset: -3px; }
+nav { display: flex; justify-content: center; gap: 30px; flex: none; } nav button { min-height: 48px; font-weight: 600; color: var(--soft); } nav [aria-pressed=true] { color: var(--deep); font-weight: 750; box-shadow: inset 0 -3px var(--deep); }
+h1, h2 { font: 800 clamp(24px, 6.7vw, 36px)/1.24 Paperlogy, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+.bar { width: 100%; min-height: 62px; flex: none; background: var(--deep); color: var(--bone); font-weight: 700; font-size: 18px; padding-bottom: env(safe-area-inset-bottom); }
+
+#why { flex: 1; display: flex; flex-direction: column; }
+#film { position: relative; flex: 1 1 0; min-height: 420px; background: var(--bone); overflow: hidden; } #reel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sheet { fill: var(--bone); } #reel .head { fill: var(--air); } #reel .nose { fill: var(--bone); } .ink { fill: none; stroke: var(--deep); stroke-width: 17; } .ring { fill: none; stroke: var(--deep); stroke-width: 15; } .mring { fill: none; stroke: var(--clay); } .hole { fill: var(--deep); } .glass { fill: var(--bone); stroke: var(--glaze); stroke-width: 5; } .level { fill: none; stroke: var(--deep); stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; }
+#reel text { text-anchor: middle; fill: var(--deep); font: 800 27px Paperlogy, sans-serif; letter-spacing: -.02em; } #reel .sub { font: 600 21px "Fira Sans Condensed", "Pretendard Variable", Pretendard, sans-serif; letter-spacing: 0; fill: var(--clay); } #reel .rest { font-size: 50px; } #reel .tag { font-size: 24px; } #reel .lab, #reel .note { font: 600 17px "Pretendard Variable", Pretendard, sans-serif; letter-spacing: 0; } #reel .note { font-size: 13px; fill: var(--soft); } #reel .mn { fill: var(--clay); }
+#playB { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; } #playB svg { width: 84px; height: 84px; margin-top: 74px; transition: opacity .2s; } #playB.on svg { opacity: 0; }
+#chap { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; flex: none; } #chap button { position: relative; min-height: 50px; font-weight: 650; font-size: 14px; color: var(--soft); background: linear-gradient(var(--deep), var(--deep)) 0 0 / calc(var(--p, 0) * 100%) 4px no-repeat, linear-gradient(var(--glaze), var(--glaze)) 0 0 / 100% 4px no-repeat; } #chap [aria-current=true] { color: var(--deep); } #chap button + button { border-left: 2px solid var(--air); }
+#more { flex: none; } #more summary { min-height: 46px; padding: 6px; line-height: 1.2; font-size: 14px; font-weight: 600; color: var(--soft); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; } #more summary::-webkit-details-marker { display: none; } #more h2 { padding: 6px 20px 10px; } #more p { padding: 8px 28px; max-width: 38em; margin: 0 auto; text-wrap: pretty; }
+#map { width: 100%; max-width: 640px; margin: 0 auto; display: block; overflow: visible; } #map text { text-anchor: middle; } #map .ko { font: 800 31px Paperlogy, sans-serif; fill: var(--deep); } #map .mn { font: 650 29px "Pretendard Variable", Pretendard, sans-serif; fill: var(--clay); } #map .ax { font: 600 13px "Pretendard Variable", Pretendard, sans-serif; fill: var(--soft); } #map .kd { fill: var(--deep); } #map .md { fill: var(--clay); } #map .far { opacity: .32; } #map .pair { fill: none; stroke: var(--deep); stroke-width: 2.5; }
+.key { margin-top: 10px; display: flex; justify-content: center; gap: 22px; font-weight: 600; font-size: 14px; } .key > span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; background: var(--deep); } .key .m::before { background: var(--clay); }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bone); } .tabs button { min-height: 62px; font: 800 24px/1 Paperlogy, sans-serif; color: var(--soft); } .tabs [aria-pressed=true] { background: var(--glaze); color: var(--deep); }
+#more #src { font-size: 13px; color: var(--soft); padding: 10px 24px 16px; } #src a { color: inherit; }
+
+#play { flex: 1; display: grid; grid-template-rows: minmax(230px, 1fr) auto; }
+#stage { position: relative; overflow: hidden; min-height: 230px; } #stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.head { fill: var(--bone); } .nose { fill: var(--air); } .cavity { fill: var(--glaze); } .tongue, .lips { fill: var(--flesh); } .goal { fill: none; stroke: var(--deep); stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; } .teeth { fill: #fff; } .velum { fill: #e3d2cb; }
+#big { position: absolute; right: 9%; top: 2%; font: 800 min(21vw, 10vh, 150px)/1.1 Paperlogy, sans-serif; letter-spacing: -.04em; transition: color .25s; color: var(--glaze); } .ok #big { color: var(--deep); }
+#cv { position: absolute; left: 8px; bottom: 8px; width: min(26vw, 14vh, 210px); aspect-ratio: 1; border-radius: 50%; background: var(--glaze); }
+#msg { min-height: 104px; padding: 8px 18px; display: grid; align-content: center; gap: 3px; } #say { font-size: clamp(22px, 6vw, 32px); } #sub { font-size: 14px; line-height: 1.35; color: var(--soft); text-wrap: balance; }
+#more h2 [lang=mn] { font-size: .8em; letter-spacing: 0; color: var(--clay); margin-top: 4px; } #more #whyP [lang=mn] { margin-top: 8px; } #more #src a { display: block; margin-bottom: 8px; } #more .key [lang=mn] { display: inline; margin-left: 5px; }
+/* 몽골어는 늘 한국어 바로 아래, 좁은 글꼴 */
+[lang=mn] { font-family: "Fira Sans Condensed", "Pretendard Variable", Pretendard, sans-serif; font-weight: 600; } button [lang=mn], #sub [lang=mn], #more span[lang=mn], #vow i [lang=mn], #end [lang=mn] { display: block; } .more button [lang=mn] { display: inline-block; width: 100%; } button [lang=mn] { font-size: .86em; line-height: 1.15; } #sayMn { font-size: clamp(18px, 4.9vw, 24px); line-height: 1.2; color: var(--clay); text-wrap: balance; }
+#read { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1px; } #read div { padding: 8px 4px; min-height: 58px; font-size: 13px; color: var(--soft); transition: background .25s; } #read b { display: block; font-size: 16px; font-weight: 700; color: var(--deep); } #read .y { background: var(--glaze); color: var(--deep); }
+#cons { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bone); } #vow { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bone); } #cons button, #vow button { min-height: 46px; font: 800 23px/1 Paperlogy, sans-serif; } #cons { border-bottom: 1px solid var(--air); } #cons [aria-pressed=true], #vow [aria-pressed=true] { background: var(--glaze); } #vow i { align-self: center; font: 500 13px/1.25 "Pretendard Variable", Pretendard, sans-serif; color: var(--soft); }
+.more { display: flex; justify-content: center; gap: 24px; font-size: 14px; font-weight: 600; } .more button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+#video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#end { padding: 14px 20px 20px; } #end dl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 12px 0; } #end dd { margin: 0; font: 800 62px/1.1 Paperlogy, sans-serif; } #end dt { font-weight: 600; } #end div { display: flex; flex-direction: column-reverse; }
+@media (max-height: 720px) { #cv { left: 6px; bottom: 6px; } #cons button, #vow button { min-height: 44px; } .bar { min-height: 54px; } #film { min-height: 380px; } #chap button, #more summary { min-height: 44px; } }
+@media (min-width: 900px) {
+  #play { grid-template: 1fr / 1.25fr 1fr; } #panel { display: flex; flex-direction: column; justify-content: center; background: var(--bone); } #cons, #vow { background: none; } #cons button, #vow button { min-height: 64px; font-size: 30px; } #say { font-size: 34px; } #sub { font-size: 16px; } #read { margin: 10px 0 18px; } .bar { margin-top: 18px; }
+  #cv { width: min(20vw, 21vh, 210px); left: 3%; bottom: 4%; } #chap button { font-size: 17px; } #why .bar { margin: 0; } .tabs { width: 560px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <nav><button id="toWhy" aria-pressed="true">왜 헷갈릴까요</button><button id="toPlay" aria-pressed="false">연습하기</button></nav>
+  <section id="why">
+    <div id="film"><svg id="reel" viewBox="0 0 360 580" role="img" aria-label="한국어 오와 어, 몽골어 о가 나는 혀 자리를 보여 주는 움직이는 설명"></svg><button id="playB" aria-label="설명 재생"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#2c4239"/><path id="tri" d="M33 25L61 42L33 59Z" fill="#f3f6f2"/></svg></button></div>
+    <div id="chap"></div>
+    <details id="more"><summary data-two>연구 자료 보기</summary>
+      <h2 id="whyT"></h2>
+      <svg id="map" viewBox="0 0 400 320" role="img" aria-label="한국어와 몽골어 모음이 나는 혀 자리"></svg>
+      <div class="key"><span data-two>한국어</span><span class="m" data-two>몽골어</span></div>
+      <p id="whyP"></p>
+      <div class="tabs" id="tabs"><button data-t="0">어</button><button data-t="1">오</button></div>
+      <p id="src"><span data-two>20대 몽골인 60명과 한국인 60명의 녹음 평균</span><a href="https://koreascience.kr/article/JAKO201020451739380.pdf" target="_blank" rel="noopener">이중진 2010</a><span data-two>오류 보고</span><a href="https://www.earticle.net/Article/A345000" target="_blank" rel="noopener">노채환 2018</a></p>
+    </details>
+    <button class="bar" id="try">내 입으로 해 보기</button>
+  </section>
+  <section id="play" hidden>
+    <div id="stage"><svg id="mouth" viewBox="42 24 340 360" preserveAspectRatio="xMinYMid slice" role="img" aria-label="입속 옆모습. 점선은 혀가 가야 할 자리"></svg><div id="big" aria-hidden="true"></div><canvas id="cv" width="420" height="420" role="img" aria-label="카메라에 비친 내 입" hidden></canvas></div>
+    <div id="panel">
+      <div id="talk"><div id="msg"><h2 id="say" aria-live="polite"></h2><p id="sayMn" lang="mn"></p><p id="sub"></p></div>
+        <div id="read"></div>
+        <div id="keys"><div id="cons"></div><div id="vow"></div><div class="more"><button id="save" hidden>이 입 모양을 본보기로</button><button id="reset" hidden>기본 본보기로</button><button id="ten" hidden>열 번 시험하기</button></div></div></div>
+      <div id="end" hidden><h2 id="endT"></h2><dl id="endN"></dl><p id="endP"></p></div>
+      <button class="bar" id="go">카메라와 마이크 켜기</button>
+    </div>
+  </section>
+</main>
+<video id="video" playsinline muted></video>
+<script type="module" src="mirror.js"></script>
+</body>
+</html>
